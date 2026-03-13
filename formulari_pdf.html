@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol·licitud de Promoció en Xarxes Socials</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f1f5f9;padding:2rem 1rem;color:#1e293b}
+  .container{max-width:800px;margin:0 auto}
+  .header{background:#1e3a5f;color:#fff;border-radius:10px 10px 0 0;padding:1.8rem 2.5rem}
+  .header .sub{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#93c5fd;margin-bottom:.5rem}
+  .header h1{font-size:1.5rem;font-weight:700;margin-bottom:.3rem}
+  .header .dept{font-size:.78rem;color:#bfdbfe}
+  .avis-top{background:#fefce8;border-left:4px solid #eab308;padding:.8rem 1.2rem;font-size:.85rem;color:#713f12}
+  .body{background:#fff;padding:2.5rem;border-radius:0 0 10px 10px;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+  .section{margin-bottom:2rem}
+  .section-title{display:flex;align-items:center;gap:.75rem;margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:2px solid #e2e8f0}
+  .num{background:#1e3a5f;color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+  .section-title h3{font-size:1rem;font-weight:700;color:#1e3a5f}
+  label.fl{display:block;font-weight:600;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#475569;margin-bottom:.35rem}
+  .req{color:#dc2626;margin-left:2px}
+  input[type=text],input[type=email],input[type=date],input[type=number],textarea{width:100%;padding:.6rem .75rem;border:1.5px solid #cbd5e1;border-radius:6px;font-size:.9rem;font-family:inherit;outline:none;background:#fff;color:#1e293b}
+  input:focus,textarea:focus{border-color:#2563eb}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+  .field{margin-bottom:1rem}
+  .cb-label{display:flex;align-items:center;gap:.45rem;cursor:pointer;font-size:.87rem;color:#334155;user-select:none}
+  .cb-label input[type=checkbox],.cb-label input[type=radio]{width:16px;height:16px;accent-color:#2563eb;cursor:pointer}
+  .cb-row{display:flex;flex-wrap:wrap;gap:.75rem}
+  .sectors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem .75rem}
+  .xarxa-card{border:1.5px solid #e2e8f0;border-radius:10px;margin-bottom:.9rem;overflow:hidden}
+  .xarxa-card.sel-fb{border-color:#1877f2}
+  .xarxa-card.sel-ig{border-color:#e1306c}
+  .xarxa-card.sel-tt{border-color:#111}
+  .xarxa-header{display:flex;align-items:center;gap:.7rem;padding:.85rem 1.1rem;background:#fff}
+  .xarxa-card.sel-fb .xarxa-header{background:#f0f6ff}
+  .xarxa-card.sel-ig .xarxa-header{background:#fff0f5}
+  .xarxa-card.sel-tt .xarxa-header{background:#f5f5f5}
+  .xarxa-header input[type=checkbox]{width:18px;height:18px;accent-color:#2563eb;cursor:pointer;flex-shrink:0}
+  .xarxa-label{font-weight:700;font-size:1rem}
+  .xarxa-body{display:none;padding:1.1rem 1.2rem;border-top:1px solid #e8e8e8}
+  .xarxa-body.open{display:block}
+  .xarxa-sub{background:#f8fafc;border-radius:8px;padding:.9rem 1rem;margin-bottom:.9rem}
+  .xarxa-sub:last-child{margin-bottom:0}
+  .xarxa-sub-title{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin-bottom:.6rem}
+  .fmt-row{display:flex;flex-wrap:wrap;gap:.65rem}
+  .import-xarxa{display:none}
+  .import-xarxa.show{display:block}
+  .import-row{display:flex;align-items:center;gap:.5rem;max-width:220px}
+  .import-row input{flex:1}
+  .eur{font-weight:700;color:#475569;font-size:1rem}
+  .resum-distribucio{margin-top:1rem;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:8px;padding:.9rem 1.2rem;display:none}
+  .resum-distribucio table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .resum-distribucio td{padding:.28rem .5rem}
+  .resum-distribucio .total-r td{font-weight:700;border-top:1.5px solid #7dd3fc;padding-top:.5rem}
+  .avis-dist{font-size:.82rem;margin-top:.5rem}
+  .duracio{margin-top:.6rem;font-size:.85rem;color:#2563eb;font-weight:600}
+  .footer-form{border-top:2px solid #e2e8f0;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-form p{font-size:.8rem;color:#94a3b8;max-width:380px}
+  .pdf-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+  .btn-download{padding:.85rem 1.8rem;background:#1e3a5f;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:.95rem}
+  .btn-download:hover{background:#1e40af}
+  .btn-preview{padding:.85rem 1.8rem;background:#0ea5e9;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:.95rem}
+  .btn-preview:hover{background:#0284c7}
+  .btn-reset{padding:.85rem 1.4rem;background:#f1f5f9;color:#475569;border:1.5px solid #cbd5e1;border-radius:6px;cursor:pointer;font-weight:600;font-size:.9rem}
+  .error-box{background:#fef2f2;border:1.5px solid #fecaca;border-radius:8px;padding:.9rem 1.2rem;font-size:.87rem;color:#dc2626;margin-top:1rem;display:none}
+  .footer-page{text-align:center;margin-top:1.2rem;font-size:.72rem;color:#94a3b8;letter-spacing:.05em}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr}.body{padding:1.5rem}.sectors-grid{grid-template-columns:1fr 1fr}.pdf-btns{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="sub">Govern de les Illes Balears · Direcció General de Comunicació i Govern Obert</div>
+    <h1>Sol·licitud de Promoció en Xarxes Socials</h1>
+    <div class="dept">Departament de Comunicació, Publicitat i Innovació Tecnològica de la Informació</div>
+  </div>
+  <div class="avis-top">⚠️ La sol·licitud s'ha de presentar amb un mínim de <strong>5 dies hàbils</strong> d'antelació. Els camps marcats amb <span style="color:#dc2626">*</span> són obligatoris.</div>
+  <div class="body">
+
+    <!-- 1 -->
+    <div class="section">
+      <div class="section-title"><span class="num">1</span><h3>Identificació del sol·licitant</h3></div>
+      <div class="grid2">
+        <div><label class="fl">Conselleria o organisme<span class="req">*</span></label><input type="text" id="conselleria" placeholder="Conselleria de…"></div>
+        <div><label class="fl">Unitat / Direcció General</label><input type="text" id="unitat" placeholder="Direcció General de…"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="fl">Persona de contacte<span class="req">*</span></label><input type="text" id="nom" placeholder="Nom i cognoms"></div>
+        <div><label class="fl">Correu electrònic<span class="req">*</span></label><input type="email" id="email" placeholder="nom@govern.ib.es"></div>
+      </div>
+      <div class="grid2" style="margin-bottom:0">
+        <div><label class="fl">Telèfon</label><input type="text" id="telefon" placeholder="971 000 000"></div>
+        <div><label class="fl">Data de la sol·licitud</label><input type="date" id="dataSOL"></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="section">
+      <div class="section-title"><span class="num">2</span><h3>Informació general de la campanya</h3></div>
+      <div class="field">
+        <label class="fl">Descripció general del missatge i objectiu<span class="req">*</span></label>
+        <textarea id="descripcio" rows="3" placeholder="Expliqueu breument el missatge institucional que es vol transmetre…"></textarea>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label class="fl">Sector o sectors temàtics<span class="req">*</span></label>
+        <div class="sectors-grid">
+          <label class="cb-label"><input type="checkbox" name="sector" value="Salut i benestar"> Salut i benestar</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Medi ambient"> Medi ambient</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Turisme"> Turisme</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Educacio"> Educació</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Cultura i patrimoni"> Cultura i patrimoni</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Serveis socials"> Serveis socials</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Seguretat i emergencies"> Seguretat i emergències</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Economia i treball"> Economia i treball</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Habitatge"> Habitatge</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Igualtat"> Igualtat</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Joventut"> Joventut</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Esport"> Esport</label>
+          <label class="cb-label"><input type="checkbox" name="sector" value="Altres"> Altres</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="section">
+      <div class="section-title"><span class="num">3</span><h3>Xarxes socials — publicació, contingut i pressupost<span class="req">*</span></h3></div>
+      <!-- Facebook -->
+      <div class="xarxa-card" id="card-fb">
+        <div class="xarxa-header">
+          <input type="checkbox" id="chk-fb" onchange="toggleXarxa('fb')">
+          <span class="xarxa-label" style="color:#1877f2">📘 Facebook</span>
+        </div>
+        <div class="xarxa-body" id="body-fb">
+          <div class="xarxa-sub">
+            <div class="field"><label class="fl">URL del post<span class="req">*</span></label><input type="text" id="url-fb" placeholder="https://www.facebook.com/governib/posts/…"></div>
+            <div class="field" style="margin-bottom:0"><label class="fl">Producte, servei o contingut<span class="req">*</span></label><textarea id="prod-fb" rows="2"></textarea></div>
+          </div>
+          <div class="xarxa-sub">
+            <div class="xarxa-sub-title">Format</div>
+            <div class="fmt-row">
+              <label class="cb-label"><input type="checkbox" name="fmt-fb" value="Imatge estatica"> Imatge estàtica</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-fb" value="Video"> Vídeo</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-fb" value="Carrusel"> Carrusel</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-fb" value="Story/Reel"> Story / Reel</label>
+            </div>
+          </div>
+          <div class="xarxa-sub import-xarxa" id="imp-block-fb">
+            <div class="xarxa-sub-title">Import assignat<span class="req">*</span></div>
+            <div class="import-row"><input type="number" id="imp-fb" placeholder="0,00" min="0" step="0.01" oninput="actualitzaResum()"><span class="eur">€</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Instagram -->
+      <div class="xarxa-card" id="card-ig">
+        <div class="xarxa-header">
+          <input type="checkbox" id="chk-ig" onchange="toggleXarxa('ig')">
+          <span class="xarxa-label" style="color:#e1306c">📷 Instagram</span>
+        </div>
+        <div class="xarxa-body" id="body-ig">
+          <div class="xarxa-sub">
+            <div class="field"><label class="fl">URL del post<span class="req">*</span></label><input type="text" id="url-ig" placeholder="https://www.instagram.com/p/…"></div>
+            <div class="field" style="margin-bottom:0"><label class="fl">Producte, servei o contingut<span class="req">*</span></label><textarea id="prod-ig" rows="2"></textarea></div>
+          </div>
+          <div class="xarxa-sub">
+            <div class="xarxa-sub-title">Format</div>
+            <div class="fmt-row">
+              <label class="cb-label"><input type="checkbox" name="fmt-ig" value="Imatge estatica"> Imatge estàtica</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-ig" value="Video/Reel"> Vídeo / Reel</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-ig" value="Carrusel"> Carrusel</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-ig" value="Story"> Story</label>
+            </div>
+          </div>
+          <div class="xarxa-sub import-xarxa" id="imp-block-ig">
+            <div class="xarxa-sub-title">Import assignat<span class="req">*</span></div>
+            <div class="import-row"><input type="number" id="imp-ig" placeholder="0,00" min="0" step="0.01" oninput="actualitzaResum()"><span class="eur">€</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- TikTok -->
+      <div class="xarxa-card" id="card-tt">
+        <div class="xarxa-header">
+          <input type="checkbox" id="chk-tt" onchange="toggleXarxa('tt')">
+          <span class="xarxa-label" style="color:#111">🎵 TikTok</span>
+        </div>
+        <div class="xarxa-body" id="body-tt">
+          <div class="xarxa-sub">
+            <div class="field"><label class="fl">URL del vídeo<span class="req">*</span></label><input type="text" id="url-tt" placeholder="https://www.tiktok.com/@govib/video/…"></div>
+            <div class="field" style="margin-bottom:0"><label class="fl">Producte, servei o contingut<span class="req">*</span></label><textarea id="prod-tt" rows="2"></textarea></div>
+          </div>
+          <div class="xarxa-sub">
+            <div class="xarxa-sub-title">Format</div>
+            <div class="fmt-row">
+              <label class="cb-label"><input type="checkbox" name="fmt-tt" value="Video In-Feed"> Vídeo In-Feed</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-tt" value="TopView"> TopView</label>
+              <label class="cb-label"><input type="checkbox" name="fmt-tt" value="Branded Hashtag Challenge"> Branded Hashtag Challenge</label>
+            </div>
+          </div>
+          <div class="xarxa-sub import-xarxa" id="imp-block-tt">
+            <div class="xarxa-sub-title">Import assignat<span class="req">*</span></div>
+            <div class="import-row"><input type="number" id="imp-tt" placeholder="0,00" min="0" step="0.01" oninput="actualitzaResum()"><span class="eur">€</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="section">
+      <div class="section-title"><span class="num">4</span><h3>Dates de la promoció</h3></div>
+      <div class="grid2" style="margin-bottom:0">
+        <div><label class="fl">Data d'inici<span class="req">*</span></label><input type="date" id="dataInici" oninput="calcDuracio()"></div>
+        <div><label class="fl">Data de fi<span class="req">*</span></label><input type="date" id="dataFi" oninput="calcDuracio()"></div>
+      </div>
+      <div class="duracio" id="duracio"></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="section">
+      <div class="section-title"><span class="num">5</span><h3>Pressupost total i distribució</h3></div>
+      <div class="field">
+        <label class="fl">Inversió total sol·licitada (€, IVA inclòs)<span class="req">*</span></label>
+        <div style="display:flex;align-items:center;gap:.5rem;max-width:260px">
+          <input type="number" id="invertirTotal" placeholder="0,00" min="0" step="0.01" oninput="actualitzaResum()">
+          <span class="eur">€</span>
+        </div>
+      </div>
+      <div>
+        <label class="fl">Distribució del pressupost</label>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:.8rem">
+          <label class="cb-label"><input type="radio" name="distrib" value="total" checked onchange="toggleDistrib()"> Pressupost global</label>
+          <label class="cb-label"><input type="radio" name="distrib" value="perXarxa" onchange="toggleDistrib()"> Distribució per xarxa</label>
+        </div>
+        <div class="resum-distribucio" id="resum-box">
+          <table id="taula-resum"></table>
+          <div id="avis-dist" class="avis-dist"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="section">
+      <div class="section-title"><span class="num">6</span><h3>Públic objectiu</h3></div>
+      <div class="field">
+        <label class="fl">Franja d'edat</label>
+        <div class="cb-row">
+          <label class="cb-label"><input type="checkbox" name="edat" value="13-17"> 13–17</label>
+          <label class="cb-label"><input type="checkbox" name="edat" value="18-24"> 18–24</label>
+          <label class="cb-label"><input type="checkbox" name="edat" value="25-34"> 25–34</label>
+          <label class="cb-label"><input type="checkbox" name="edat" value="35-44"> 35–44</label>
+          <label class="cb-label"><input type="checkbox" name="edat" value="45-54"> 45–54</label>
+          <label class="cb-label"><input type="checkbox" name="edat" value="55-64"> 55–64</label>
+          <label class="cb-label"><input type="checkbox" name="edat" value="65+"> 65+</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="fl">Gènere</label>
+        <div class="cb-row">
+          <label class="cb-label"><input type="checkbox" name="genere" value="Tots els generes"> Tots els gèneres</label>
+          <label class="cb-label"><input type="checkbox" name="genere" value="Femeni"> Femení</label>
+          <label class="cb-label"><input type="checkbox" name="genere" value="Masculi"> Masculí</label>
+          <label class="cb-label"><input type="checkbox" name="genere" value="No binari"> No binari</label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label class="fl">Àmbit geogràfic</label>
+        <div class="cb-row">
+          <label class="cb-label"><input type="checkbox" name="illa" value="Mallorca"> Mallorca</label>
+          <label class="cb-label"><input type="checkbox" name="illa" value="Menorca"> Menorca</label>
+          <label class="cb-label"><input type="checkbox" name="illa" value="Eivissa"> Eivissa</label>
+          <label class="cb-label"><input type="checkbox" name="illa" value="Formentera"> Formentera</label>
+          <label class="cb-label"><input type="checkbox" name="illa" value="Totes les Illes Balears"> Totes les Illes Balears</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="section">
+      <div class="section-title"><span class="num">7</span><h3>Objectiu de la campanya</h3></div>
+      <div style="display:flex;flex-direction:column;gap:.7rem">
+        <label class="cb-label"><input type="radio" name="objectiu" value="Abast / Visibilitat"> Abast / Visibilitat</label>
+        <label class="cb-label"><input type="radio" name="objectiu" value="Interaccio (likes, comentaris, comparticions)"> Interacció (likes, comentaris, comparticions)</label>
+        <label class="cb-label"><input type="radio" name="objectiu" value="Reproduccions de video"> Reproduccions de vídeo</label>
+        <label class="cb-label"><input type="radio" name="objectiu" value="Transit al lloc web"> Trànsit al lloc web</label>
+        <label class="cb-label"><input type="radio" name="objectiu" value="Generacio de contactes (leads)"> Generació de contactes (leads)</label>
+        <label class="cb-label"><input type="radio" name="objectiu" value="Conscienciacio de marca institucional"> Conscienciació de marca institucional</label>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="section">
+      <div class="section-title"><span class="num">8</span><h3>Observacions i requeriments addicionals</h3></div>
+      <textarea id="observacions" rows="4" placeholder="Hashtags, mencions, restriccions de segmentació…"></textarea>
+    </div>
+
+    <div id="error-box" class="error-box"></div>
+
+    <div class="footer-form">
+      <p>Generau el PDF per adjuntar-lo al correu o desar-lo a l'expedient.</p>
+      <div class="pdf-btns">
+        <button class="btn-reset" onclick="netejar()">🗑 Netejar</button>
+        <button class="btn-preview" onclick="fer('preview')">🔍 Previsualitzar</button>
+        <button class="btn-download" onclick="fer('download')">⬇ Descarregar PDF</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-page">DGCIGO · Departament de Comunicació, Publicitat i Innovació Tecnològica · GOIB</div>
+</div>
+
+<script>
+const XS={fb:{nom:'Facebook',color:'#1877f2'},ig:{nom:'Instagram',color:'#e1306c'},tt:{nom:'TikTok',color:'#111'}};
+document.getElementById('dataSOL').value=new Date().toISOString().slice(0,10);
+
+function sel(){return['fb','ig','tt'].filter(x=>document.getElementById('chk-'+x).checked)}
+function pX(){return document.querySelector('input[name=distrib]:checked').value==='perXarxa'}
+function val(id){return(document.getElementById(id)?.value||'').trim()||'-'}
+function getChecked(n){return[...document.querySelectorAll('input[name='+n+']:checked')].map(e=>e.value).join(', ')||'-'}
+
+function toggleXarxa(x){
+  const chk=document.getElementById('chk-'+x);
+  document.getElementById('body-'+x).classList.toggle('open',chk.checked);
+  const cls={fb:'sel-fb',ig:'sel-ig',tt:'sel-tt'};
+  document.getElementById('card-'+x).className='xarxa-card'+(chk.checked?' '+cls[x]:'');
+  toggleDistrib();
+}
+function toggleDistrib(){
+  const perX=pX();
+  sel().forEach(x=>document.getElementById('imp-block-'+x).classList.toggle('show',perX));
+  ['fb','ig','tt'].filter(x=>!sel().includes(x)).forEach(x=>document.getElementById('imp-block-'+x).classList.remove('show'));
+  actualitzaResum();
+}
+function actualitzaResum(){
+  const resumBox=document.getElementById('resum-box');
+  const s=sel();
+  if(!pX()||!s.length){resumBox.style.display='none';return}
+  const total=parseFloat(document.getElementById('invertirTotal').value)||0;
+  let suma=0;
+  const files=s.map(x=>{
+    const v=parseFloat(document.getElementById('imp-'+x)?.value)||0;suma+=v;
+    const pct=total>0?((v/total)*100).toFixed(1)+' %':'-';
+    return`<tr><td style="color:${XS[x].color};font-weight:600">${XS[x].nom}</td><td style="text-align:right">${v.toFixed(2)} EUR</td><td style="text-align:right;color:#64748b">${pct}</td></tr>`;
+  }).join('');
+  const pctT=total>0?((suma/total)*100).toFixed(1)+' %':'-';
+  document.getElementById('taula-resum').innerHTML=files+`<tr class="total-r"><td>Total distribuit</td><td style="text-align:right">${suma.toFixed(2)} EUR</td><td style="text-align:right">${pctT}</td></tr>`;
+  resumBox.style.display='block';
+  const avis=document.getElementById('avis-dist');
+  if(total>0&&Math.abs(suma-total)>0.01){const diff=total-suma;avis.style.color='#dc2626';avis.textContent=diff>0?`Falta distribuir ${diff.toFixed(2)} EUR.`:`La suma supera el total en ${Math.abs(diff).toFixed(2)} EUR.`;}
+  else if(total>0){avis.style.color='#16a34a';avis.textContent='La distribucio coincideix amb el total.';}
+  else avis.textContent='';
+}
+function calcDuracio(){
+  const di=document.getElementById('dataInici').value,df=document.getElementById('dataFi').value;
+  const el=document.getElementById('duracio');
+  if(di&&df&&di<=df)el.textContent='Durada: '+(Math.ceil((new Date(df)-new Date(di))/86400000)+1)+' dies';
+  else el.textContent='';
+}
+
+function validar(){
+  const eb=document.getElementById('error-box');eb.style.display='none';
+  const camps=[{id:'conselleria',msg:'Conselleria o organisme'},{id:'nom',msg:'Persona de contacte'},{id:'email',msg:'Correu electronic'},{id:'descripcio',msg:'Descripcio general'},{id:'dataInici',msg:"Data d'inici"},{id:'dataFi',msg:'Data de fi'},{id:'invertirTotal',msg:'Inversio total'}];
+  for(const c of camps){if(!document.getElementById(c.id).value.trim()){eb.textContent='Camp obligatori buit: '+c.msg;eb.style.display='block';document.getElementById(c.id).focus();return false;}}
+  if(getChecked('sector')==='-'){eb.textContent='Seleccionau almenys un sector tematic.';eb.style.display='block';return false;}
+  const s=sel();
+  if(!s.length){eb.textContent='Seleccionau almenys una xarxa social.';eb.style.display='block';return false;}
+  for(const x of s){
+    if(!document.getElementById('url-'+x).value.trim()){eb.textContent='URL obligatoria per a '+XS[x].nom+'.';eb.style.display='block';document.getElementById('url-'+x).focus();return false;}
+    if(!document.getElementById('prod-'+x).value.trim()){eb.textContent='Indicau el contingut a promocionar a '+XS[x].nom+'.';eb.style.display='block';document.getElementById('prod-'+x).focus();return false;}
+  }
+  return true;
+}
+
+function fer(mode){
+  if(!validar())return;
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const W=210,M=18,TW=W-M*2;
+  const BLAU=[30,58,95],GRIS=[71,85,105],LLGRIS=[241,245,249],NEGRE=[30,41,59];
+  let y=0;
+
+  // Capçalera
+  doc.setFillColor(...BLAU);doc.rect(0,0,W,38,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(13);
+  doc.text('SOL LICITUD DE PROMOCIO EN XARXES SOCIALS',M,13);
+  doc.setFont('helvetica','normal');doc.setFontSize(8);
+  doc.text('Govern de les Illes Balears - Direccio General de Comunicacio i Govern Obert',M,20);
+  doc.text('Departament de Comunicacio, Publicitat i Innovacio Tecnologica de la Informacio',M,25);
+  doc.setFontSize(9);doc.text('Data: '+val('dataSOL'),M,32);
+  y=46;
+
+  function seccio(num,titol){
+    if(y>255){doc.addPage();y=18;}
+    doc.setFillColor(...BLAU);doc.rect(M,y,TW,7,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);
+    doc.text(num+'. '+titol,M+3,y+5);
+    doc.setTextColor(...NEGRE);y+=11;
+  }
+  function fila(et,valor,ind){
+    if(y>270){doc.addPage();y=18;}
+    const ix=ind?M+5:M,tw=ind?TW-5:TW,vx=ix+50,vw=tw-50;
+    doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GRIS);
+    doc.text(et+':',ix,y);
+    doc.setFont('helvetica','normal');doc.setTextColor(...NEGRE);
+    const lins=doc.splitTextToSize(valor||'-',vw);
+    doc.text(lins,vx,y);
+    y+=lins.length*5+1.5;
+  }
+
+  const s=sel(),perX=pX();
+  const di=val('dataInici'),df=val('dataFi');
+  let dies='-';
+  if(di!=='-'&&df!=='-'&&di<=df)dies=''+(Math.ceil((new Date(df)-new Date(di))/86400000)+1)+' dies';
+
+  seccio('1','IDENTIFICACIO DEL SOL LICITANT');
+  fila('Conselleria / Organisme',val('conselleria'));fila('Unitat / DG',val('unitat'));
+  fila('Persona de contacte',val('nom'));fila('Correu electronic',val('email'));
+  fila('Telefon',val('telefon'));y+=2;
+
+  seccio('2','INFORMACIO GENERAL DE LA CAMPANYA');
+  fila('Sector(s)',getChecked('sector'));fila('Descripcio',val('descripcio'));y+=2;
+
+  seccio('3','XARXES SOCIALS - PUBLICACIO, CONTINGUT I PRESSUPOST');
+  s.forEach((x,i)=>{
+    if(y>255){doc.addPage();y=18;}
+    doc.setFillColor(...LLGRIS);doc.rect(M,y,TW,6,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...BLAU);
+    doc.text(XS[x].nom,M+3,y+4.2);doc.setTextColor(...NEGRE);y+=9;
+    fila('URL',val('url-'+x),true);
+    fila('Contingut / producte',val('prod-'+x),true);
+    fila('Format',[...document.querySelectorAll('input[name=fmt-'+x+']:checked')].map(e=>e.value).join(', ')||'-',true);
+    if(perX)fila('Import assignat',(parseFloat(document.getElementById('imp-'+x)?.value)||0).toFixed(2)+' EUR',true);
+    if(i<s.length-1)y+=2;
+  });y+=2;
+
+  seccio('4','DATES DE LA PROMOCIO');
+  fila("Data d'inici",di);fila('Data de fi',df);fila('Durada',dies);y+=2;
+
+  seccio('5','PRESSUPOST TOTAL I DISTRIBUCIO');
+  fila('Inversio total',val('invertirTotal')+' EUR (IVA inclos)');
+  if(perX){
+    const distStr=s.map(x=>XS[x].nom+': '+(parseFloat(document.getElementById('imp-'+x)?.value)||0).toFixed(2)+' EUR').join(' | ');
+    fila('Distribucio per xarxa',distStr);
+  }else{fila('Distribucio','Pressupost global');}y+=2;
+
+  seccio('6','PUBLIC OBJECTIU');
+  fila("Franja d'edat",getChecked('edat'));fila('Genere',getChecked('genere'));fila('Ambit geografic',getChecked('illa'));y+=2;
+
+  seccio('7','OBJECTIU DE LA CAMPANYA');
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+  doc.text(document.querySelector('input[name=objectiu]:checked')?.value||'-',M+3,y);y+=7;
+
+  seccio('8','OBSERVACIONS I REQUERIMENTS ADDICIONALS');
+  const obs=doc.splitTextToSize(val('observacions'),TW-3);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+  doc.text(obs,M+3,y);y+=obs.length*5+3;
+
+  // Peu
+  const nPag=doc.getNumberOfPages();
+  for(let i=1;i<=nPag;i++){
+    doc.setPage(i);
+    doc.setDrawColor(220,220,220);doc.line(M,272,W-M,272);
+    doc.setFont('helvetica','italic');doc.setFontSize(7);doc.setTextColor(...GRIS);
+    doc.text('Document generat el '+new Date().toLocaleDateString('ca-ES')+' | DGCIGO - Govern de les Illes Balears',M,277);
+    doc.text('Pagina '+i+' de '+nPag,W-M,277,{align:'right'});
+  }
+
+  const nom='Solicitud_Promocio_'+val('conselleria').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30)+'_'+val('dataSOL')+'.pdf';
+  if(mode==='download'){doc.save(nom);}
+  else{window.open(URL.createObjectURL(doc.output('blob')),'_blank');}
+}
+
+function netejar(){
+  if(!confirm('Netejau tots els camps?'))return;
+  document.querySelectorAll('input[type=text],input[type=email],input[type=number],textarea').forEach(e=>e.value='');
+  document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(e=>e.checked=false);
+  document.querySelector('input[name=distrib][value=total]').checked=true;
+  document.getElementById('dataSOL').value=new Date().toISOString().slice(0,10);
+  ['fb','ig','tt'].forEach(x=>{document.getElementById('body-'+x).classList.remove('open');document.getElementById('card-'+x).className='xarxa-card';document.getElementById('imp-block-'+x).classList.remove('show');});
+  document.getElementById('resum-box').style.display='none';
+  document.getElementById('duracio').textContent='';
+  document.getElementById('error-box').style.display='none';
+}
+</script>
+</body>
+</html>
